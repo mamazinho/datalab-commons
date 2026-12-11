@@ -1,6 +1,13 @@
 Changelog
 =========
 
+0.9.0 (2026-12-11)
+------------------
+
+- **Quebra:** o pacote vira ``gotrackin-commons`` (import ``gotrackin_commons``), com a marca nova.
+  O repositório continua ``datalab-commons``: a URL git das dependências não muda, só o nome do
+  pacote e os imports.
+
 0.8.0 (2026-11-16)
 ------------------
 

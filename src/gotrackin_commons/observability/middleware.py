@@ -8,9 +8,9 @@ from starlette.datastructures import Headers, MutableHeaders
 from starlette.requests import Request
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from datalab_commons.censor import Censor
-from datalab_commons.observability.context import LogFields
-from datalab_commons.observability.logging import get_logger
+from gotrackin_commons.censor import Censor
+from gotrackin_commons.observability.context import LogFields
+from gotrackin_commons.observability.logging import get_logger
 
 TRACEPARENT_HEADER = "traceparent"
 TRACE_RESPONSE_HEADER = "traceresponse"

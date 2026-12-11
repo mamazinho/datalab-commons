@@ -1,7 +1,7 @@
 from io import BytesIO
 from typing import TYPE_CHECKING
 
-from datalab_commons.files.media import (
+from gotrackin_commons.files.media import (
     DOCX_MEDIA_TYPE,
     PPTX_MEDIA_TYPE,
     XLSX_MEDIA_TYPE,

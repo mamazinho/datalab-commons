@@ -8,11 +8,11 @@ from opentelemetry.propagate import set_global_textmap
 from opentelemetry.sdk.trace import Span, SpanProcessor
 from opentelemetry.trace.propagation.tracecontext import TraceContextTextMapPropagator
 
-from datalab_commons.censor import Censor
-from datalab_commons.observability.context import LogFieldsSpanProcessor
-from datalab_commons.observability.logging import get_logger, setup_logging
-from datalab_commons.observability.middleware import RequestLoggingMiddleware
-from datalab_commons.observability.settings import ObservabilitySettings
+from gotrackin_commons.censor import Censor
+from gotrackin_commons.observability.context import LogFieldsSpanProcessor
+from gotrackin_commons.observability.logging import get_logger, setup_logging
+from gotrackin_commons.observability.middleware import RequestLoggingMiddleware
+from gotrackin_commons.observability.settings import ObservabilitySettings
 
 SCRUBBING_EXTRA_PATTERNS = ["x-provider-token", "x-api-key", "x-company-id"]
 

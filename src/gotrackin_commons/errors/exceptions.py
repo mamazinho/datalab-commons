@@ -7,8 +7,8 @@ from fastapi import HTTPException
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
-from datalab_commons.censor import MASK, Censor
-from datalab_commons.errors.schemas import ErrorResponse
+from gotrackin_commons.censor import MASK, Censor
+from gotrackin_commons.errors.schemas import ErrorResponse
 
 
 class FriendlyException(HTTPException):

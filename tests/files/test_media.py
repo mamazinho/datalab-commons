@@ -1,6 +1,6 @@
 import pytest
 
-from datalab_commons.files import (
+from gotrackin_commons.files import (
     DOCX_MEDIA_TYPE,
     XLSX_MEDIA_TYPE,
     content_disposition,

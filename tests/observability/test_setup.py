@@ -12,10 +12,10 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from sqlalchemy import create_engine, text
 
-from datalab_commons.observability.context import LogFields
-from datalab_commons.observability.logging import get_logger
-from datalab_commons.observability.middleware import TRACE_RESPONSE_HEADER, RequestLoggingMiddleware
-from datalab_commons.observability.setup import configure_observability, instrument_fastapi_app, instrument_mcp
+from gotrackin_commons.observability.context import LogFields
+from gotrackin_commons.observability.logging import get_logger
+from gotrackin_commons.observability.middleware import TRACE_RESPONSE_HEADER, RequestLoggingMiddleware
+from gotrackin_commons.observability.setup import configure_observability, instrument_fastapi_app, instrument_mcp
 
 SERVICE_NAME = "test-service"
 

@@ -10,9 +10,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from httpx import ASGITransport, AsyncClient
 from pydantic import AfterValidator, BaseModel, Field
 
-from datalab_commons.errors import FriendlyErrorHandler, FriendlyException, UnhandledErrorMiddleware
+from gotrackin_commons.errors import FriendlyErrorHandler, FriendlyException, UnhandledErrorMiddleware
 
-ALLOWED_ORIGIN = "https://app.datalab.test"
+ALLOWED_ORIGIN = "https://app.gotrackin.test"
 
 
 class NameTakenFriendlyException(FriendlyException):
@@ -162,7 +162,7 @@ class TestRoutingErrors:
 
 class TestValidationErrors:
     async def test_keeps_the_fastapi_errors_in_the_detail(self, client):
-        response = await client.post("/login/", json={"email": "ana@datalab.test"})
+        response = await client.post("/login/", json={"email": "ana@gotrackin.test"})
 
         assert response.status_code == 422
         assert response.json()["error"] == "RequestValidationFriendlyException"
@@ -182,7 +182,7 @@ class TestValidationErrors:
         ],
     )
     async def test_explains_the_first_problem_to_the_user(self, client, payload, friendly_message):
-        response = await client.post("/signup/", json={"email": "ana@datalab.test", **payload})
+        response = await client.post("/signup/", json={"email": "ana@gotrackin.test", **payload})
 
         assert response.json()["friendly_message"] == friendly_message
 
@@ -197,7 +197,7 @@ class TestValidationErrors:
         assert response.json()["friendly_message"] == "Não foi possível ler os dados enviados."
 
     async def test_never_sends_back_the_value_of_a_sensitive_field(self, client):
-        response = await client.post("/login/", json={"email": "ana@datalab.test", "password": "s3nha"})
+        response = await client.post("/login/", json={"email": "ana@gotrackin.test", "password": "s3nha"})
 
         assert response.json()["detail"][0]["input"] == "*****"
 

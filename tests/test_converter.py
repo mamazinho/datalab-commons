@@ -1,13 +1,13 @@
 import pytest
 
-from datalab_commons.converter import to_snake_case
+from gotrackin_commons.converter import to_snake_case
 
 
 class TestToSnakeCase:
     @pytest.mark.parametrize(
         ("camel_string", "expected"),
         [
-            pytest.param("DatalabAPIClient", "datalab_a_p_i_client", id="consecutive-capitals-split-one-by-one"),
+            pytest.param("GotrackinAPIClient", "gotrackin_a_p_i_client", id="consecutive-capitals-split-one-by-one"),
             pytest.param("MetaClient", "meta_client", id="two-words"),
             pytest.param("Client", "client", id="single-word-loses-leading-underscore"),
             pytest.param("already_snake", "already_snake", id="already-snake-case-is-untouched"),

@@ -37,5 +37,5 @@ SKIP=no-commit-to-branch uv run pre-commit run -a
 { echo "Release $TAG"; echo; ./scripts/release-notes.sh "$VERSION"; } | git tag -a "$TAG" -F -
 git push --quiet origin "$TAG"
 echo "🚀 $TAG publicada. Para as APIs usarem, troque a tag no pyproject delas:"
-echo "   datalab-commons[...] @ git+https://github.com/mamazinho/datalab-commons.git@$TAG"
-echo "   e rode: uv lock --upgrade-package datalab-commons && uv sync"
+echo "   gotrackin-commons[...] @ git+https://github.com/mamazinho/datalab-commons.git@$TAG"
+echo "   e rode: uv lock --upgrade-package gotrackin-commons && uv sync"

@@ -5,7 +5,7 @@ import pytest
 from fastapi import HTTPException
 from pydantic import BaseModel
 
-from datalab_commons.http.client import BaseAPIClient, UpstreamError, UpstreamUnreachable
+from gotrackin_commons.http.client import BaseAPIClient, UpstreamError, UpstreamUnreachable
 
 BASE_URL = "https://provider.test/v1"
 

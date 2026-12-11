@@ -2,8 +2,8 @@ import logging
 
 import pytest
 
-from datalab_commons.observability.context import LogFields
-from datalab_commons.observability.logging import (
+from gotrackin_commons.observability.context import LogFields
+from gotrackin_commons.observability.logging import (
     CONSOLE_FORMAT,
     QUIET_LOGGERS,
     SILENT_LOGGERS,

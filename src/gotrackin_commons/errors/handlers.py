@@ -8,13 +8,13 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from datalab_commons.errors.exceptions import (
+from gotrackin_commons.errors.exceptions import (
     FriendlyException,
     HTTPErrorFriendlyException,
     InternalServerErrorFriendlyException,
     RequestValidationFriendlyException,
 )
-from datalab_commons.observability.logging import get_logger
+from gotrackin_commons.observability.logging import get_logger
 
 logger = get_logger(__name__)
 

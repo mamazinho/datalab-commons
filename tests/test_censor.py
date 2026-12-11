@@ -2,7 +2,7 @@ import time
 
 import pytest
 
-from datalab_commons.censor import MASK, Censor
+from gotrackin_commons.censor import MASK, Censor
 
 
 class TestCensorText:

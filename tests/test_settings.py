@@ -1,6 +1,6 @@
 import pytest
 
-from datalab_commons.settings import APISettings
+from gotrackin_commons.settings import APISettings
 
 
 class TestFastapiKwargs:

@@ -2,9 +2,9 @@ from importlib import metadata
 
 import pytest
 
-from datalab_commons import version
+from gotrackin_commons import version
 
-PACKAGE_NAME = "datalab-commons"
+PACKAGE_NAME = "gotrackin-commons"
 
 
 class TestGetPackageVersion:

@@ -2,7 +2,7 @@ from io import BytesIO
 
 import pytest
 
-from datalab_commons.files import (
+from gotrackin_commons.files import (
     DOCX_MEDIA_TYPE,
     PPTX_MEDIA_TYPE,
     XLSX_MEDIA_TYPE,

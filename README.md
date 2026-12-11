@@ -1,17 +1,17 @@
-# datalab-commons
+# gotrackin-commons
 
-Observabilidade e utilitários compartilhados entre a **Datalab API** e a **Datalab Core API**.
+Observabilidade e utilitários compartilhados entre a **Go Trackin' API** e a **Go Trackin' Core API**.
 
 ## Instalação
 
 ```toml
 # pyproject.toml do serviço
 dependencies = [
-    "datalab-commons[sqlalchemy] @ git+https://github.com/<org>/datalab-commons.git@v0.1.0",
+    "gotrackin-commons[sqlalchemy] @ git+https://github.com/<org>/datalab-commons.git@v0.1.0",
 ]
 
 [tool.uv.sources]
-datalab-commons = { path = "../datalab-commons", editable = true }
+gotrackin-commons = { path = "../datalab-commons", editable = true }
 ```
 
 Extras: `sqlalchemy` para quem tem banco, `ai` para quem roda pydantic-ai.
@@ -22,13 +22,13 @@ Um `logfire.configure()`, um destino: o **Logfire** recebe os logs de aplicaçã
 de HTTP, banco, httpx e MCP, e as conversas dos agentes.
 
 Todo serviço aceita `traceparent` de entrada, então a requisição que sai do navegador, passa pela
-Datalab API e chega à Core API é **um trace só**. Para isso valer, os serviços precisam apontar
+Go Trackin' API e chega à Core API é **um trace só**. Para isso valer, os serviços precisam apontar
 para o mesmo projeto Logfire — o token é por projeto, e com dois projetos o trace chega partido.
 
 ### Uso
 
 ```python
-from datalab_commons.observability import (
+from gotrackin_commons.observability import (
     configure_observability,
     instrument_agents,
     instrument_fastapi_app,
@@ -86,7 +86,7 @@ Todo erro dos serviços sai no mesmo contrato, de 4xx a 5xx:
 ```
 
 ```python
-from datalab_commons.errors import FriendlyErrorHandler, FriendlyException, UnhandledErrorMiddleware
+from gotrackin_commons.errors import FriendlyErrorHandler, FriendlyException, UnhandledErrorMiddleware
 
 app = FastAPI(exception_handlers=FriendlyErrorHandler.defaults())
 app.add_middleware(UnhandledErrorMiddleware)  # antes do CORSMiddleware, senão o 500 sai sem CORS
@@ -115,11 +115,11 @@ livre (`api_key=...`, `Bearer ...`, JWT, credencial em URL, query do SQLAlchemy)
 
 ## Arquivos
 
-`datalab_commons.files` concentra as bibliotecas de manipulação de arquivo e expõe só as funções
+`gotrackin_commons.files` concentra as bibliotecas de manipulação de arquivo e expõe só as funções
 que os serviços usam. Extra `files`.
 
 ```python
-from datalab_commons.files import (
+from gotrackin_commons.files import (
     content_disposition,  # header do download, com nome acentuado
     decode_text,  # bytes -> str (utf-8, cp1252, latin-1)
     extract_text,  # docx, xlsx, pptx e texto -> markdown, para o modelo que não lê o formato

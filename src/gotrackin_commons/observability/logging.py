@@ -4,7 +4,7 @@ from typing import Any
 from opentelemetry._logs import LoggerProvider
 from opentelemetry.instrumentation.logging.handler import LoggingHandler
 
-from datalab_commons.observability.context import LogFields
+from gotrackin_commons.observability.context import LogFields
 
 # O uvicorn desliga o propagate destes; sem religar, "Application startup complete" e os erros de
 # boot não saem do processo.

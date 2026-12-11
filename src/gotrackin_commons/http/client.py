@@ -4,9 +4,9 @@ from typing import Any
 import httpx
 from pydantic import BaseModel
 
-from datalab_commons.censor import Censor
-from datalab_commons.converter import to_snake_case
-from datalab_commons.errors import ErrorResponse, FriendlyException
+from gotrackin_commons.censor import Censor
+from gotrackin_commons.converter import to_snake_case
+from gotrackin_commons.errors import ErrorResponse, FriendlyException
 
 
 class UpstreamError(FriendlyException):
@@ -36,7 +36,7 @@ class UpstreamUnreachable(FriendlyException):
 
 
 class BaseAPIClient:
-    """Cliente HTTP server-to-server entre os serviços da Datalab.
+    """Cliente HTTP server-to-server entre os serviços da Go Trackin'.
 
     Toda falha vira 502 nomeando o serviço remoto: repassar o status do outro serviço faria um 401
     dele virar um 401 deste chamador, e o cliente deslogaria o usuário à toa.

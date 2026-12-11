@@ -10,9 +10,9 @@ from fastapi.responses import StreamingResponse
 from httpx import ASGITransport, AsyncClient
 from opentelemetry.sdk.trace import TracerProvider
 
-from datalab_commons.observability.context import LogFields
-from datalab_commons.observability.logging import LogFieldsFilter, get_logger
-from datalab_commons.observability.middleware import (
+from gotrackin_commons.observability.context import LogFields
+from gotrackin_commons.observability.logging import LogFieldsFilter, get_logger
+from gotrackin_commons.observability.middleware import (
     MAX_LOGGED_BODY_CHARS,
     TRACE_RESPONSE_HEADER,
     RequestLoggingMiddleware,
@@ -35,7 +35,7 @@ class RecordingHandler(logging.Handler):
 def recorded_logs():
     handler = RecordingHandler()
     handler.addFilter(LogFieldsFilter())  # this is what `setup_logging` does on every handler
-    logger = logging.getLogger("datalab_commons.observability.middleware")
+    logger = logging.getLogger("gotrackin_commons.observability.middleware")
     previous_handlers, previous_level, previous_propagate = list(logger.handlers), logger.level, logger.propagate
 
     logger.handlers = [handler]
@@ -110,17 +110,17 @@ class TestStartLog:
         assert [record.getMessage() for record in recorded_logs.records] == ["Request started", "Request completed"]
 
     async def test_logs_the_body_with_the_sensitive_fields_censored(self, client, recorded_logs):
-        await client.post("/echo/", json={"email": "ana@datalab.test", "password": "s3nha"})
+        await client.post("/echo/", json={"email": "ana@gotrackin.test", "password": "s3nha"})
 
         assert json.loads(start_log(recorded_logs).http_body) == {
-            "email": "ana@datalab.test",
+            "email": "ana@gotrackin.test",
             "password": "*****",
         }
 
     async def test_hands_the_body_to_the_route_untouched(self, client):
-        response = await client.post("/echo/", json={"email": "ana@datalab.test", "password": "s3nha"})
+        response = await client.post("/echo/", json={"email": "ana@gotrackin.test", "password": "s3nha"})
 
-        assert response.json() == {"email": "ana@datalab.test", "password": "s3nha"}
+        assert response.json() == {"email": "ana@gotrackin.test", "password": "s3nha"}
 
     async def test_logs_the_method_and_the_path_with_its_query_censored(self, client, recorded_logs):
         await client.get("/items/42?code=123456&page=2")
