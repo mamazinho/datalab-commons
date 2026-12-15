@@ -1,7 +1,6 @@
 from collections.abc import Generator, Mapping
 from contextlib import contextmanager
 from contextvars import ContextVar
-from types import MappingProxyType
 
 from opentelemetry.context import Context
 from opentelemetry.sdk.trace import Span, SpanProcessor
@@ -9,7 +8,7 @@ from opentelemetry.sdk.trace import Span, SpanProcessor
 # Mesmo teto do Baggage do Logfire, que fazia este papel antes.
 MAX_FIELD_LENGTH = 1000
 
-_log_fields: ContextVar[Mapping[str, str]] = ContextVar("log_fields", default=MappingProxyType({}))
+_log_fields: ContextVar[frozendict[str, str]] = ContextVar("log_fields", default=frozendict())
 
 
 class LogFields:
@@ -17,7 +16,7 @@ class LogFields:
     def add(**fields: object) -> None:
         values = {key: str(value)[:MAX_FIELD_LENGTH] for key, value in fields.items() if value is not None}
         if values:
-            _log_fields.set(MappingProxyType({**_log_fields.get(), **values}))
+            _log_fields.set(_log_fields.get() | values)
 
     @staticmethod
     def current() -> Mapping[str, str]:
@@ -26,7 +25,7 @@ class LogFields:
     @staticmethod
     @contextmanager
     def scope() -> Generator[None]:
-        token = _log_fields.set(MappingProxyType({}))
+        token = _log_fields.set(frozendict())
         try:
             yield
         finally:

@@ -10,7 +10,7 @@ from opentelemetry.trace.propagation.tracecontext import TraceContextTextMapProp
 
 from gotrackin_commons.censor import Censor
 from gotrackin_commons.observability.context import LogFieldsSpanProcessor
-from gotrackin_commons.observability.logging import get_logger, setup_logging
+from gotrackin_commons.observability.logging import setup_logging
 from gotrackin_commons.observability.middleware import RequestLoggingMiddleware
 from gotrackin_commons.observability.settings import ObservabilitySettings
 
@@ -80,16 +80,6 @@ def instrument_fastapi_app(
         logfire.instrument_sqlalchemy(engine, skip_dep_check=True)
 
 
-def instrument_mcp() -> None:
-    # A integração de MCP do logfire importa `mcp.shared.session`, removido no mcp 2.x. Perder os
-    # spans de MCP é aceitável; derrubar o boot da aplicação por causa deles não é.
-    try:
-        logfire.instrument_mcp()
-    except ModuleNotFoundError:
-        get_logger(__name__).warning("Skipped MCP instrumentation: incompatible mcp package layout")
-
-
 def instrument_agents(settings: ObservabilitySettings | None = None) -> None:
     settings = settings or ObservabilitySettings()
     logfire.instrument_pydantic_ai(include_content=settings.capture_ai_content)
-    instrument_mcp()

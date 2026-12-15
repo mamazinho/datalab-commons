@@ -1,5 +1,10 @@
 from io import BytesIO
-from typing import TYPE_CHECKING
+
+lazy from docx import Document
+lazy from docx.table import Table
+lazy from docx.text.paragraph import Paragraph
+lazy from openpyxl import load_workbook
+lazy from pptx import Presentation
 
 from gotrackin_commons.files.media import (
     DOCX_MEDIA_TYPE,
@@ -7,9 +12,6 @@ from gotrackin_commons.files.media import (
     XLSX_MEDIA_TYPE,
     is_text_media_type,
 )
-
-if TYPE_CHECKING:
-    from docx.text.paragraph import Paragraph
 
 MAX_EXTRACTED_CHARS = 200_000
 MAX_SHEET_ROWS = 1_000
@@ -58,10 +60,6 @@ def _truncate(text: str, max_chars: int) -> str:
 
 
 def _from_docx(content: bytes) -> str:
-    from docx import Document
-    from docx.table import Table
-    from docx.text.paragraph import Paragraph
-
     document = Document(BytesIO(content))
     blocks: list[str] = []
     for element in document.element.body.iterchildren():
@@ -87,8 +85,6 @@ def _docx_paragraph(paragraph: Paragraph) -> str:
 
 
 def _from_xlsx(content: bytes) -> str:
-    from openpyxl import load_workbook
-
     workbook = load_workbook(BytesIO(content), read_only=True, data_only=True)
     try:
         sheets: list[str] = []
@@ -107,8 +103,6 @@ def _from_xlsx(content: bytes) -> str:
 
 
 def _from_pptx(content: bytes) -> str:
-    from pptx import Presentation
-
     presentation = Presentation(BytesIO(content))
     slides: list[str] = []
     for number, slide in enumerate(presentation.slides, start=1):

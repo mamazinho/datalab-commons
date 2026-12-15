@@ -1,12 +1,20 @@
 Changelog
 =========
 
-0.9.0 (2026-12-11)
+0.9.0 (2026-12-14)
 ------------------
 
 - **Quebra:** o pacote vira ``gotrackin-commons`` (import ``gotrackin_commons``), com a marca nova.
   O repositório continua ``datalab-commons``: a URL git das dependências não muda, só o nome do
   pacote e os imports.
+- **Quebra:** exige Python 3.15.
+- **Quebra:** sai o ``instrument_mcp()``. O mcp 2 cria os spans e propaga o trace sozinho, e a
+  integração do logfire virou um aviso que não faz nada. O ``instrument_agents()`` segue igual.
+- A dependência passa a ser ``logfire-sdk``, sem o CLI do Logfire, que nenhum serviço usa.
+- ``fastapi<0.166`` até sair a correção do `logfire#3027 <https://github.com/pydantic/logfire/issues/3027>`_:
+  do 0.166 em diante, o ``instrument_fastapi`` derruba o lifespan e a aplicação não sobe.
+- ``docx``, ``openpyxl`` e ``pptx`` viram lazy imports no ``files.text``: só carregam quando um
+  arquivo desse tipo é lido.
 
 0.8.0 (2026-11-16)
 ------------------

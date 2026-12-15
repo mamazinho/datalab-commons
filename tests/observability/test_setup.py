@@ -15,7 +15,7 @@ from sqlalchemy import create_engine, text
 from gotrackin_commons.observability.context import LogFields
 from gotrackin_commons.observability.logging import get_logger
 from gotrackin_commons.observability.middleware import TRACE_RESPONSE_HEADER, RequestLoggingMiddleware
-from gotrackin_commons.observability.setup import configure_observability, instrument_fastapi_app, instrument_mcp
+from gotrackin_commons.observability.setup import configure_observability, instrument_fastapi_app
 
 SERVICE_NAME = "test-service"
 
@@ -225,6 +225,10 @@ class TestInstrumentFastapiApp:
 
         assert response.headers[TRACE_RESPONSE_HEADER]
 
+    async def test_the_instrumented_app_starts(self, app):
+        async with app.router.lifespan_context(app):
+            pass
+
 
 class TestInstrumentSqlalchemy:
     def test_the_query_spans_survive_the_declared_version_ceiling(self, observability):
@@ -240,25 +244,3 @@ class TestInstrumentSqlalchemy:
             connection.execute(text("select 1"))
 
         assert "select" in [span.name for span in exported.get_finished_spans()]
-
-
-class TestInstrumentMcp:
-    def test_an_incompatible_mcp_package_does_not_stop_the_boot(self, monkeypatch: pytest.MonkeyPatch):
-        """logfire's MCP integration imports `mcp.shared.session`, which mcp 2.x removed. Losing the
-        MCP spans is acceptable; refusing to start the application over them is not."""
-
-        def missing_module():
-            raise ModuleNotFoundError("No module named 'mcp.shared.session'")
-
-        monkeypatch.setattr(logfire, "instrument_mcp", missing_module)
-
-        instrument_mcp()
-
-    def test_any_other_failure_still_surfaces(self, monkeypatch: pytest.MonkeyPatch):
-        def broken():
-            raise RuntimeError("something we did not expect")
-
-        monkeypatch.setattr(logfire, "instrument_mcp", broken)
-
-        with pytest.raises(RuntimeError):
-            instrument_mcp()

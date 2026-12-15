@@ -5,4 +5,3 @@ from gotrackin_commons.observability.settings import ObservabilitySettings as Ob
 from gotrackin_commons.observability.setup import configure_observability as configure_observability
 from gotrackin_commons.observability.setup import instrument_agents as instrument_agents
 from gotrackin_commons.observability.setup import instrument_fastapi_app as instrument_fastapi_app
-from gotrackin_commons.observability.setup import instrument_mcp as instrument_mcp
